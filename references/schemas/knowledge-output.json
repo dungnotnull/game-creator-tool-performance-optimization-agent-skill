@@ -1,0 +1,39 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "knowledge-output.json",
+  "title": "Knowledge Base Output Schema",
+  "type": "object",
+  "properties": {
+    "citations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "authors": { "type": "array", "items": { "type": "string" } },
+          "year": { "type": "integer" },
+          "venue": { "type": "string" },
+          "doi_or_url": { "type": "string" },
+          "tier": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "relevance_score": { "type": "number", "minimum": 0, "maximum": 10 }
+        }
+      }
+    },
+    "coverage_rating": {
+      "type": "string",
+      "enum": ["comprehensive", "adequate", "limited", "minimal"],
+      "description": "How well the knowledge base covers the topic"
+    },
+    "gaps_identified": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Topics that need more research"
+    },
+    "crawl_queries_generated": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Queries to add to the crawl pipeline"
+    }
+  },
+  "required": ["citations", "coverage_rating"]
+}

@@ -1,0 +1,63 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "skill-output.json",
+  "title": "Skill Output Schema",
+  "description": "Standard output schema for all skills in the harness",
+  "type": "object",
+  "properties": {
+    "skill_id": {
+      "type": "string",
+      "description": "Identifier of the skill that produced this output"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO 8601 timestamp of output generation"
+    },
+    "success": {
+      "type": "boolean",
+      "description": "Whether the skill executed successfully"
+    },
+    "data": {
+      "type": "object",
+      "description": "The actual output data (structure varies by skill)"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "token_usage": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Number of tokens consumed"
+        },
+        "duration_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Execution duration in milliseconds"
+        },
+        "quality_gates_passed": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of quality gate IDs that passed"
+        },
+        "quality_gates_failed": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of quality gate IDs that failed"
+        },
+        "limitations": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "List of limitation notices (degraded mode)"
+        },
+        "degradation_level": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 4,
+          "description": "Degradation level (0=full, 4=maximum limitation)"
+        }
+      }
+    }
+  },
+  "required": ["skill_id", "timestamp", "success"]
+}

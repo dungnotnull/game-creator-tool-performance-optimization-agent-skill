@@ -1,0 +1,44 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "requirements-output.json",
+  "title": "Requirements Gathering Output Schema",
+  "type": "object",
+  "properties": {
+    "object_of_analysis": {
+      "type": "string",
+      "description": "What is being analyzed (editor, pipeline, hardware, etc.)"
+    },
+    "scope": {
+      "type": "string",
+      "description": "Scope boundaries of the analysis"
+    },
+    "timeframe": {
+      "type": "string",
+      "description": "Time constraints for implementation"
+    },
+    "available_inputs": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Data and inputs available for analysis"
+    },
+    "target_audience": {
+      "type": "string",
+      "description": "Who will receive the recommendations"
+    },
+    "language": {
+      "type": "string",
+      "enum": ["en", "vi"],
+      "description": "Output language"
+    },
+    "analysis_type": {
+      "type": "string",
+      "enum": ["comprehensive", "targeted", "exploratory"],
+      "description": "Type of analysis to perform"
+    },
+    "confirmed": {
+      "type": "boolean",
+      "description": "Whether requirements have been confirmed with user"
+    }
+  },
+  "required": ["object_of_analysis", "language", "confirmed"]
+}

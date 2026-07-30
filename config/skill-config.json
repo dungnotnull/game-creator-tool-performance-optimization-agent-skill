@@ -1,0 +1,57 @@
+{
+  "name": "game-creator-tool-performance-optimization",
+  "version": "1.0.0",
+  "environment": "production",
+
+  "llm": {
+    "model": "claude-sonnet-4-20250514",
+    "temperature": 0.7,
+    "max_tokens": 100000,
+    "timeout_ms": 120000,
+    "enable_cache": true,
+    "cache_ttl_seconds": 3600
+  },
+
+  "performance": {
+    "enable_cache": true,
+    "cache_ttl_seconds": 3600,
+    "max_concurrent_skills": 4,
+    "context_window_budget": 100000,
+    "enable_smart_truncation": true,
+    "token_allocation_strategy": "priority"
+  },
+
+  "quality": {
+    "strict_mode": false,
+    "auto_fix_enabled": true,
+    "max_retries_per_gate": 2,
+    "degradation_threshold": 0.7,
+    "require_disclosure": true,
+    "require_citations": true,
+    "min_academic_sources": 1
+  },
+
+  "logging": {
+    "level": "info",
+    "structured": true,
+    "include_tokens": true,
+    "include_timing": true,
+    "output_file": null,
+    "max_file_size_mb": 10,
+    "backup_count": 5
+  },
+
+  "supported_editors": ["unity", "unreal", "godot"],
+  "default_language": "en",
+  "max_analysis_duration_minutes": 30,
+
+  "enable_hooks": true,
+  "enable_tool_executor": true,
+  "enable_chain_of_thought": true,
+  "enable_graceful_degradation": true,
+
+  "_metadata": {
+    "last_saved": "2026-07-15T10:30:00Z",
+    "saved_by": "config_manager"
+  }
+}

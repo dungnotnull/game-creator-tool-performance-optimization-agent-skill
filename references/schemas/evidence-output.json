@@ -1,0 +1,59 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "evidence-output.json",
+  "title": "Evidence Collection Output Schema",
+  "type": "object",
+  "properties": {
+    "current_data": {
+      "type": "object",
+      "description": "Current status/parameters of the object being analyzed"
+    },
+    "authoritative_docs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "source": { "type": "string" },
+          "url": { "type": "string" },
+          "date": { "type": "string", "format": "date" },
+          "tier": { "type": "integer", "minimum": 1, "maximum": 4 }
+        }
+      },
+      "description": "Authoritative documents and standards"
+    },
+    "recent_developments": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "title": { "type": "string" },
+          "summary": { "type": "string" },
+          "source": { "type": "string" },
+          "date": { "type": "string", "format": "date" }
+        }
+      },
+      "description": "Recent developments in the domain"
+    },
+    "reference_benchmarks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "metric": { "type": "string" },
+          "value": { "type": "number" },
+          "unit": { "type": "string" },
+          "source": { "type": "string" }
+        }
+      },
+      "description": "Reference benchmarks for comparison"
+    },
+    "data_quality_score": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Quality score of collected data (0-1)"
+    }
+  },
+  "required": ["current_data", "authoritative_docs", "data_quality_score"]
+}

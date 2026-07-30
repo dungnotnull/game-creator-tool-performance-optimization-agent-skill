@@ -1,0 +1,84 @@
+{
+  "version": "1.0.0",
+  "last_updated": "2026-07-15T10:30:00Z",
+  "tools": [
+    {
+      "tool_id": "profiling-analyzer",
+      "name": "Profiling Data Analyzer",
+      "description": "Analyzes profiling traces to identify bottlenecks in game editor performance",
+      "version": "1.0.0",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "trace_data": { "type": "string" },
+          "trace_format": { "type": "string", "enum": ["unity", "unreal", "godot", "custom"] },
+          "analysis_depth": { "type": "string", "enum": ["quick", "standard", "deep"] }
+        },
+        "required": ["trace_data", "trace_format"]
+      },
+      "output_schema": "references/schemas/profiling-output.json",
+      "execution_handler": "scripts/tools/profiling_analyzer.py",
+      "timeout_ms": 30000,
+      "retry_policy": { "max_retries": 2, "backoff_ms": 1000 }
+    },
+    {
+      "tool_id": "knowledge-query",
+      "name": "Knowledge Base Query",
+      "description": "Queries the knowledge base for academic evidence and domain expertise",
+      "version": "1.0.0",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "keywords": { "type": "array", "items": { "type": "string" } },
+          "min_tier": { "type": "integer", "minimum": 1, "maximum": 4 },
+          "max_results": { "type": "integer", "minimum": 1, "maximum": 50 }
+        },
+        "required": ["keywords"]
+      },
+      "output_schema": "references/schemas/knowledge-output.json",
+      "execution_handler": "scripts/tools/knowledge_query.py",
+      "timeout_ms": 10000,
+      "retry_policy": { "max_retries": 2, "backoff_ms": 500 }
+    },
+    {
+      "tool_id": "web-fetch",
+      "name": "Web Content Fetcher",
+      "description": "Fetches content from web sources with timeout and error handling",
+      "version": "1.0.0",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "url": { "type": "string", "format": "uri" },
+          "timeout": { "type": "integer", "minimum": 1, "default": 30 },
+          "max_size": { "type": "integer", "minimum": 1000, "default": 10000 }
+        },
+        "required": ["url"]
+      },
+      "output_schema": "references/schemas/web-fetch-output.json",
+      "execution_handler": "scripts/tools/web_fetch.py",
+      "timeout_ms": 30000,
+      "retry_policy": { "max_retries": 3, "backoff_ms": 2000 }
+    },
+    {
+      "tool_id": "hardware-analyzer",
+      "name": "Hardware Configuration Analyzer",
+      "description": "Analyzes hardware configuration and provides upgrade recommendations",
+      "version": "1.0.0",
+      "input_schema": {
+        "type": "object",
+        "properties": {
+          "cpu_cores": { "type": "integer", "minimum": 1 },
+          "ram_gb": { "type": "number", "minimum": 4 },
+          "storage_type": { "type": "string", "enum": ["hdd", "ssd", "nvme"] },
+          "gpu_model": { "type": "string" },
+          "project_size_gb": { "type": "number", "minimum": 0 }
+        },
+        "required": ["cpu_cores", "ram_gb"]
+      },
+      "output_schema": "references/schemas/hardware-output.json",
+      "execution_handler": "scripts/tools/hardware_analyzer.py",
+      "timeout_ms": 15000,
+      "retry_policy": { "max_retries": 1, "backoff_ms": 1000 }
+    }
+  ]
+}

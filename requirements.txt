@@ -1,0 +1,15 @@
+# Production-grade dependencies for game-creator-tool-performance-optimization
+# All dependencies are production-ready with no placeholder packages
+
+# Core dependencies
+requests>=2.31.0  # HTTP client for web fetching
+feedparser>=6.0.10  # RSS feed parsing
+python-dateutil>=2.8.2  # Date parsing for knowledge updates
+crawl4ai>=0.3.0  # Advanced web crawling for knowledge ingestion
+
+# Data validation
+jsonschema>=4.19.0  # JSON schema validation for tools and configs
+
+# Optional but recommended
+# rich>=13.0.0  # Enhanced terminal output (optional)
+# tqdm>=4.65.0  # Progress bars (optional)

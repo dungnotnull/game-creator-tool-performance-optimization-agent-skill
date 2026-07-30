@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "analysis-output.json",
+  "title": "Core Analysis Output Schema",
+  "type": "object",
+  "properties": {
+    "profiling": {
+      "type": "object",
+      "properties": {
+        "bottlenecks_identified": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "location": { "type": "string" },
+              "type": { "type": "string", "enum": ["import", "compile", "ui", "render", "script"] },
+              "severity": { "type": "string", "enum": ["low", "medium", "high", "critical"] },
+              "impact": { "type": "string" }
+            }
+          }
+        },
+        "profiling_method": { "type": "string" }
+      }
+    },
+    "organization": {
+      "type": "object",
+      "properties": {
+        "asset_structure": { "type": "string" },
+        "dependency_analysis": { "type": "string" },
+        "recommendations": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "hardware": {
+      "type": "object",
+      "properties": {
+        "current_assessment": { "type": "string" },
+        "upgrade_recommendations": { "type": "array", "items": { "type": "string" } },
+        "priority_order": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "import_compile_optimization": {
+      "type": "object",
+      "properties": {
+        "current_bottlenecks": { "type": "array", "items": { "type": "string" } },
+        "optimization_strategies": { "type": "array", "items": { "type": "string" } },
+        "expected_improvement": { "type": "string" }
+      }
+    },
+    "ui_optimization": {
+      "type": "object",
+      "properties": {
+        "redraw_issues": { "type": "array", "items": { "type": "string" } },
+      "optimization_methods": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "confidence_level": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 1,
+      "description": "Confidence in analysis results (0-1)"
+    }
+  },
+  "required": ["profiling", "confidence_level"]
+}

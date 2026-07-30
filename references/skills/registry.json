@@ -1,0 +1,127 @@
+{
+  "$schema": "../schemas/skill-registry-schema.json",
+  "registry_version": "1.0.0",
+  "last_updated": "2026-07-15T10:30:00Z",
+  "skills": [
+    {
+      "skill_id": "sub-gather-requirements",
+      "name": "Requirements Gathering Specialist",
+      "version": "1.0.0",
+      "file": "skills/sub-gather-requirements.md",
+      "triggers": [
+        "analyze",
+        "optimize",
+        "evaluate",
+        "assess",
+        "recommend",
+        "help me with"
+      ],
+      "dependencies": [],
+      "execution_mode": "always",
+      "token_budget": 2000,
+      "quality_gates": [],
+      "output_schema": "references/schemas/requirements-output.json"
+    },
+    {
+      "skill_id": "sub-evidence-collector",
+      "name": "Evidence Collection Specialist",
+      "version": "1.0.0",
+      "file": "skills/sub-evidence-collector.md",
+      "triggers": [],
+      "dependencies": ["sub-gather-requirements"],
+      "execution_mode": "always",
+      "token_budget": 4000,
+      "quality_gates": [],
+      "output_schema": "references/schemas/evidence-output.json"
+    },
+    {
+      "skill_id": "sub-core-analysis",
+      "name": "Core Performance Analysis Engine",
+      "version": "1.0.0",
+      "file": "skills/sub-core-analysis.md",
+      "triggers": [],
+      "dependencies": ["sub-evidence-collector"],
+      "execution_mode": "always",
+      "token_budget": 8000,
+      "quality_gates": ["G1", "G2", "G3", "G4"],
+      "output_schema": "references/schemas/analysis-output.json"
+    },
+    {
+      "skill_id": "sub-knowledge-updater",
+      "name": "Academic Evidence Specialist",
+      "version": "1.0.0",
+      "file": "skills/sub-knowledge-updater.md",
+      "triggers": [],
+      "dependencies": ["sub-core-analysis"],
+      "execution_mode": "always",
+      "token_budget": 3000,
+      "quality_gates": [],
+      "output_schema": "references/schemas/knowledge-output.json"
+    },
+    {
+      "skill_id": "sub-advisor",
+      "name": "Recommendation Synthesis Engine",
+      "version": "1.0.0",
+      "file": "skills/sub-advisor.md",
+      "triggers": [],
+      "dependencies": ["sub-knowledge-updater"],
+      "execution_mode": "always",
+      "token_budget": 3000,
+      "quality_gates": [],
+      "output_schema": "references/schemas/advisor-output.json"
+    }
+  ],
+  "routing_paths": {
+    "path_large_project": {
+      "description": "For projects with >100GB assets or 10000+ files",
+      "trigger_conditions": {
+        "project_size_gb": { "operator": ">", "value": 100 },
+        "file_count": { "operator": ">", "value": 10000 }
+      },
+      "skill_sequence": [
+        "sub-gather-requirements",
+        "sub-evidence-collector",
+        "sub-core-analysis",
+        "sub-knowledge-updater",
+        "sub-advisor"
+      ]
+    },
+    "path_ui_issues": {
+      "description": "For UI responsiveness and editor interface problems",
+      "trigger_conditions": {
+        "complaint_keywords": { "contains": ["ui", "interface", "inspector", "lag", "responsive"] }
+      },
+      "skill_sequence": [
+        "sub-gather-requirements",
+        "sub-evidence-collector",
+        "sub-core-analysis",
+        "sub-knowledge-updater",
+        "sub-advisor"
+      ]
+    },
+    "path_asset_pipeline": {
+      "description": "For asset import and build pipeline issues",
+      "trigger_conditions": {
+        "complaint_keywords": { "contains": ["asset", "import", "build", "compile", "pipeline"] }
+      },
+      "skill_sequence": [
+        "sub-gather-requirements",
+        "sub-evidence-collector",
+        "sub-core-analysis",
+        "sub-knowledge-updater",
+        "sub-advisor"
+      ]
+    },
+    "path_general": {
+      "description": "Default general optimization path",
+      "trigger_conditions": {},
+      "skill_sequence": [
+        "sub-gather-requirements",
+        "sub-evidence-collector",
+        "sub-core-analysis",
+        "sub-knowledge-updater",
+        "sub-advisor"
+      ]
+    }
+  }
+}

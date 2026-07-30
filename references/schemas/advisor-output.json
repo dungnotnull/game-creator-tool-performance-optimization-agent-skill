@@ -1,0 +1,54 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "advisor-output.json",
+  "title": "Advisor Output Schema",
+  "type": "object",
+  "properties": {
+    "verdict": {
+      "type": "string",
+      "enum": ["Optimized Productivity", "Conditional (bottleneck)", "Slow Editor", "Inconclusive"],
+      "description": "Final conclusion category"
+    },
+    "scenarios": {
+      "type": "object",
+      "properties": {
+        "best_case": { "type": "string" },
+        "base_case": { "type": "string" },
+        "worst_case": { "type": "string" }
+      }
+    },
+    "key_risks": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Key risks to communicate"
+    },
+    "evidence_chain": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "claim": { "type": "string" },
+          "source": { "type": "string" },
+          "tier": { "type": "integer" }
+        }
+      }
+    },
+    "recommended_actions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "action": { "type": "string" },
+          "priority": { "type": "string", "enum": ["critical", "high", "medium", "low"] },
+          "effort": { "type": "string", "enum": ["trivial", "easy", "moderate", "significant"] },
+          "impact": { "type": "string" }
+        }
+      }
+    },
+    "disclosure": {
+      "type": "string",
+      "description": "Mandatory disclosure before recommendation"
+    }
+  },
+  "required": ["verdict", "disclosure"]
+}

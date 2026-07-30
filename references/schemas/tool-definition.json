@@ -1,0 +1,50 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "tool-definition.json",
+  "title": "Tool Definition Schema",
+  "description": "Schema for defining tools in the harness",
+  "type": "object",
+  "properties": {
+    "tool_id": {
+      "type": "string",
+      "description": "Unique identifier for the tool"
+    },
+    "name": {
+      "type": "string",
+      "description": "Human-readable name"
+    },
+    "description": {
+      "type": "string",
+      "description": "What the tool does"
+    },
+    "version": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "input_schema": {
+      "type": "object",
+      "description": "JSON schema for tool input validation"
+    },
+    "output_schema": {
+      "type": "string",
+      "description": "Path to JSON schema for output validation"
+    },
+    "execution_handler": {
+      "type": "string",
+      "description": "Path to Python execution handler"
+    },
+    "timeout_ms": {
+      "type": "integer",
+      "minimum": 1000,
+      "default": 30000
+    },
+    "retry_policy": {
+      "type": "object",
+      "properties": {
+        "max_retries": { "type": "integer", "minimum": 0, "maximum": 5 },
+        "backoff_ms": { "type": "integer", "minimum": 100 }
+      }
+    }
+  },
+  "required": ["tool_id", "name", "description", "execution_handler"]
+}
